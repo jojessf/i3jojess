@@ -32,18 +32,18 @@ exec_always --no-startup-id xset s off &
 # 20260115 - sabimajo ------------------------------------------
 # mondo vars for i3.config xrandr calls ... (~/bin/hdmi ~/bin/i3.remonz ~/bin/i3mover) reference these from this conf!  :3
 # lcr ~ left/center/right
-set $mondoc DisplayPort-2
 set $mondol DisplayPort-1
-set $mondor HDMI-A-0
+set $mondor DisplayPort-0
+set $mondoc HDMI-A-0
 # special e.g.: HDMI2Analog 4 CRT
 set $mondoz HDMI-A-1-1
 # default
-set $mondod DisplayPort-2
+set $mondod DisplayPort-0
 
 
-exec --no-startup-id sleep 2 && xrandr --output $mondor  --mode 1920x1080 --right-of $mondoc
-exec --no-startup-id sleep 3 && xrandr --output $mondoc --mode 1920x1080 --left-of $mondor --primary
-exec --no-startup-id sleep 4 && xrandr --output $mondol --mode 1920x1080 --left-of $mondoc
+exec --no-startup-id sleep 2 && xrandr --output $mondor  --mode 1920x1080 --right-of $mondoc --primary
+exec --no-startup-id sleep 3 && xrandr --output $mondol --mode 1920x1080 --left-of $mondoc
+exec --no-startup-id sleep 4 && xrandr --output $mondoc --mode 1920x1080 --left-of $mondor #--right-of $mondol
 
 exec --no-startup-id sleep 7 && feh --bg-scale $bguwu
 
@@ -137,7 +137,8 @@ bindsym $mod+d exec rofi --run-list-command ". ~/.bashrc" -run-command "/bin/bas
 #   /usr/share/rofi/themes; ~/.local/share/rofi/themes
 #   rofi-theme-selector
 #bindsym $mod+l exec i3lock -i /jaf/conf/bg/muffet1080.png -t
-bindsym $mod+l exec i3lock -i /jaf/conf/bg/9planets.png -t
+#bindsym $mod+l exec i3lock -i /jaf/conf/bg/9planets.png -t
+bindsym $mod+l exec i3lock -i /jaf/conf/bg/deltarune_forest_squad_crop.png -t
 
 # change focus
 #bindsym $mod+j focus left
@@ -303,6 +304,11 @@ bindsym $mod+r mode "resize"
 bindsym $mod+Shift+s exec ~/bin/scapscap
 bindsym $mod+Print exec ~/bin/scapscap
 bindsym Print exec ~/bin/scap 
+
+bindysm $mod1+$mod2+space exec ~/bin/ibustoggle
+#bindsym $mod+$mod1+space exec ~/bin/ibustoggle
+#bindsym $mod+$mod2+space exec ~/bin/ibustoggle
+#bindsym $mod1+$mod2+space exec ~/bin/ibustoggle
 
 bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set 5%+
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-

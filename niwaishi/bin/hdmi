@@ -7,8 +7,8 @@ sub darguser { # lazier - `r` ~ `-r=1` ~ `-r`;  `w5` ~ `-w=5`
    my $opt = shift;
       $opt->{v}    //= 0; # verbose
    foreach my $d (@darg) {
-      if ( $d =~ /^([lcrz])$/        ) { $opt->{$1} =  1 } # {-}l,c,r
-      if ( $d =~ /^(off|only)$/        ) { $opt->{$1} =  1 } # {-}off
+      if ( $d =~ /^([lcrz])$/   ) { $opt->{$1} =  1 } # {-}l,c,r
+      if ( $d =~ /^(off|only)$/ ) { $opt->{$1} =  1 } # {-}off
    }
 }
 darguser(\@DARG,$opt);
@@ -18,6 +18,12 @@ chomp($hostname);
 $opt->{primary} //= 1 if $opt->{c};
 $opt->{hostname} //= $hostname;
 $opt->{res} //= "1920x1080";
+
+if ( $opt->{list}) {
+   print `xrandr | egrep '\\*| connected'`;
+   exit;
+}
+
 
 if ( $opt->{only} ) {
    foreach my $m ('l', 'c', 'r', 'z') {
