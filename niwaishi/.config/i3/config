@@ -305,7 +305,7 @@ bindsym $mod+Shift+s exec ~/bin/scapscap
 bindsym $mod+Print exec ~/bin/scapscap
 bindsym Print exec ~/bin/scap 
 
-bindysm $mod1+$mod2+space exec ~/bin/ibustoggle
+#bindysm $mod1+$mod2+space exec ~/bin/ibustoggle
 #bindsym $mod+$mod1+space exec ~/bin/ibustoggle
 #bindsym $mod+$mod2+space exec ~/bin/ibustoggle
 #bindsym $mod1+$mod2+space exec ~/bin/ibustoggle
