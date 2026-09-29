@@ -49,18 +49,20 @@ exec $termowo
 #exec --no-startup-id xrandr --output HDMI-1 --right-of eDP-1 --pos 1920x0
 #exec --no-startup-id xrandr --output eDP-1 --mode 1920x1200 --pos 0x0 --primary
 
-set $mondoc DP-2
 set $mondor HDMI-1
-set $mondol eDP-1 
+#set $mondol HDMI-1
+set $mondol DP-2
+set $mondoc eDP-1 
 #set $mondoz NOPE
 
 set $resmonr 1920x1080
 set $resmonc 1920x1080
 set $resmonl 1920x1200
 
-exec --no-startup-id sleep 2 && xrandr --output $mondor --mode 1920x1080 --right-of $mondoc
-exec --no-startup-id sleep 3 && xrandr --output $mondoc --mode 1920x1080 --left-of $mondor
-exec --no-startup-id sleep 4 && xrandr --output $mondol --mode 1920x1200 --left-of $mondoc --primary
+
+exec --no-startup-id sleep 2 && xrandr --output $mondoc --mode 1920x1200 --primary
+exec --no-startup-id sleep 3 && xrandr --output $mondor --mode 1920x1080 --right-of $mondoc
+exec --no-startup-id sleep 4 && xrandr --output $mondol --mode 1920x1080 --left-of $mondoc
 
 
 #  exec --no-startup-id nitrogen --set-zoom-fill vertigoaway_-_das_epos_hohlraum.jpg
@@ -103,7 +105,8 @@ exec --no-startup-id dex --autostart --environment i3
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
 exec_always --no-startup-id xset dpms 300 0 8000 &
-exec_always --no-startup-id xss-lock --transfer-sleep-lock -- "i3lock -i /jaf/conf/bg/vertigoaway_-_das_epos_hohlraum__1200Ycrop_awawa.png" --nofork
+#exec_always --no-startup-id xss-lock --transfer-sleep-lock -- "i3lock -i /jaf/conf/bg/vertigoaway_-_das_epos_hohlraum__1200Ycrop_awawa.png" --nofork
+exec_always --no-startup-id xss-lock --transfer-sleep-lock -- "i3lock -i /jaf/conf/bg/20260304_231348_pandyandjojess.png" --nofork
 
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
@@ -164,7 +167,8 @@ bindsym $mod+d exec rofi --run-list-command ". ~/.bashrc" -run-command "/bin/bas
 # JOJESSCONF: .config/rofi/config.rasi
 #   /usr/share/rofi/themes; ~/.local/share/rofi/themes
 #   rofi-theme-selector
-bindsym $mod+l exec i3lock -t -i /jaf/conf/bg/vertigoaway_-_das_epos_hohlraum__1200Ycrop_awawa.png
+bindsym $mod+l exec i3lock -t -i /jaf/conf/bg/20260304_231348_pandyandjojess.png
+
 
 # change focus
 #bindsym $mod+j focus left

@@ -19,6 +19,14 @@ $opt->{primary} //= 1 if $opt->{c};
 $opt->{hostname} //= $hostname;
 $opt->{res} //= "1920x1080";
 
+if (  ( ($opt->{fix} ) || ( $DARG[0] =~ /fix/ ) ) && ( $hostname =~ /yori/ )) {
+   system("xrandr --output eDP-1 --mode 1920x1200 --left-of HDMI-1");
+   sleep 1;
+   system("i3.rebg");
+   exit;
+}
+
+
 if ( $opt->{only} ) {
    foreach my $m ('l', 'c', 'r', 'z') {
       unshift(@coms, "$0 $m off") if ! $opt->{$m};
