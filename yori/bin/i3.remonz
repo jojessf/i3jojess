@@ -4,8 +4,8 @@ $monstr
    # echo $monstr # `export mondoc="DisplayPort-2"; export mondol="DisplayPort-1"; export mondor="HDMI-A-0";`
 
 #export mondoc=$mondoc
-echo "<(''<) L=$mondol C=$mondoc R=$mondor (>'')>"
-   cat ~/.config/i3/config | egrep xrandr | egrep '^\s*#' -v | sed -e 's/.*\&\&//g'
-   cat ~/.config/i3/config | egrep xrandr | egrep '^#' -v | sed -e 's/.*\&\&//g' | bash
+echo "<(''<) LL=$mondoll L=$mondol C=$mondoc R=$mondor RR=$mondorr (>'')>"
+   cat ~/.config/i3/config | egrep xrandr | egrep addmode -v | egrep '^\s*#' -v | sed -e 's/.*\&\&//g'
+   cat ~/.config/i3/config | egrep xrandr | egrep addmode -v | egrep '^#' -v | sed -e 's/.*\&\&//g' | bash
 
 ~/bin/i3.rebg

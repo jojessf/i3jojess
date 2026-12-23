@@ -27,46 +27,39 @@ set $termowo xfce4-terminal -x /jaf/com/tm
 set $termuwu xfce4-terminal
 exec $termowo
 
-# gay HDMI:
-#exec --no-startup-id xrandr --output HDMI-0 --scale 0.6x0.6
-#exec --no-startup-id xrandr --output DP-1 --primary
-
-# SENZAI:
-#exec --no-startup-id xrandr --output DP-0 #--right-of HDMI-0
-#exec --no-startup-id xrandr --output HDMI-1 --right-of DP-0 --primary
-#exec --no-startup-id xrandr --output HDMI-0 --right-of HDMI-1
-
-# NEW 
-#exec --no-startup-id xrandr --output DP-0 -- pos 0x0 
-# exec --no-startup-id xrandr --output HDMI-0 --pos 3840x0
-#exec --no-startup-id xrandr --output HDMI-1 --right-of eDP-1 --pos 1920x0 --primary --scale 1.3x1.1
-
-#exec --no-startup-id xrandr --output DP-0 -- pos 0x0 && xrandr --output HDMI-1 --right-of DP-0 --pos 1920x0 --primary && xrandr --output HDMI-0 --pos 3840x0
+# Home - two mons + lappy
+# set $mondor HDMI-1
+# set $mondol eDP-1
+# set $mondoc DP-2
+# set $resmonr 1920x1080
+# set $resmonc 1920x1080
+# set $resmonl 1920x1200
+# exec --no-startup-id sleep 2 && xrandr --output $mondoc --mode 1920x1080
+# exec --no-startup-id sleep 4 && xrandr --output $mondol --mode 1920x1200 --primary --left-of $mondoc
+# exec --no-startup-id sleep 3 && xrandr --output $mondor --mode 1920x1080 --right-of $mondoc
 
 
-#exec --no-startup-id xrandr --output eDP-1 --mode 1920x1200 --left-of DP-2 --pos 0x0 && xrandr --output DP-2 --right-of eDP-1 --mode 1920x1080 --pos 1920x0 --primary
-#exec --no-startup-id xrandr --output eDP-1 --mode 1920x1200 --left-of DP-4 --pos 0x0 && xrandr --output DP-4 --right-of eDP-1 --mode 1920x1080 --pos 1920x0 --primary
-#exec --no-startup-id xrandr --output HDMI-1 --right-of eDP-1 --pos 1920x0
-#exec --no-startup-id xrandr --output eDP-1 --mode 1920x1200 --pos 0x0 --primary
+# Home - three mons + lappy
+# o=onboard, r=acer-R, l=sony-TV, c=acer-C
 
+set $mondoo eDP-1
 set $mondor HDMI-1
-#set $mondol HDMI-1
-set $mondol DP-2
-set $mondoc eDP-1 
-#set $mondoz NOPE
+set $mondol DP-3
+set $mondoc DP-2
 
-set $resmonr 1920x1080
-set $resmonc 1920x1080
-set $resmonl 1920x1200
+# 6.9 => 6.12 upgrade broke something tho
+exec --no-startup-id xrandr --addmode $mondoc "1920x1080"
+exec --no-startup-id xrandr --addmode $mondol "1920x1080"
 
-
-exec --no-startup-id sleep 2 && xrandr --output $mondoc --mode 1920x1200 --primary
-exec --no-startup-id sleep 3 && xrandr --output $mondor --mode 1920x1080 --right-of $mondoc
+# exec --no-startup-id sleep 0 && xrandr --off --output $mondoo # --mode 1920x1200 --below $mondoc
+exec --no-startup-id sleep 0 && xrandr --output $mondoo --mode 1920x1200 --below $mondoc
+exec --no-startup-id sleep 5 && xrandr --output $mondoc --mode 1920x1080 --primary # --above $mondoo
 exec --no-startup-id sleep 4 && xrandr --output $mondol --mode 1920x1080 --left-of $mondoc
+exec --no-startup-id sleep 3 && xrandr --output $mondor --mode 1920x1080 --right-of $mondoc
 
 
 #  exec --no-startup-id nitrogen --set-zoom-fill vertigoaway_-_das_epos_hohlraum.jpg
-exec --no-startup-id sleep 2 && feh --bg-scale /jaf/conf/bg/vertigoaway_-_das_epos_hohlraum.jpg
+exec --no-startup-id sleep 6 && feh --bg-scale /jaf/conf/bg/vertigoaway_-_das_epos_hohlraum.jpg
 
 # gay BORDERS --------------------------------------------------------------- #
 ###default_border normal|none|pixel
@@ -104,9 +97,11 @@ exec --no-startup-id dex --autostart --environment i3
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
-exec_always --no-startup-id xset dpms 300 0 8000 &
-#exec_always --no-startup-id xss-lock --transfer-sleep-lock -- "i3lock -i /jaf/conf/bg/vertigoaway_-_das_epos_hohlraum__1200Ycrop_awawa.png" --nofork
-exec_always --no-startup-id xss-lock --transfer-sleep-lock -- "i3lock -i /jaf/conf/bg/20260304_231348_pandyandjojess.png" --nofork
+#exec_always --no-startup-id xset dpms 300 0 8000 &
+exec_always --no-startup-id xset dpms 9000 0 10000 &
+
+# inhibit screen blank
+exec_always --no-startup-id xset s off -dpms &
 
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
@@ -167,7 +162,15 @@ bindsym $mod+d exec rofi --run-list-command ". ~/.bashrc" -run-command "/bin/bas
 # JOJESSCONF: .config/rofi/config.rasi
 #   /usr/share/rofi/themes; ~/.local/share/rofi/themes
 #   rofi-theme-selector
-bindsym $mod+l exec i3lock -t -i /jaf/conf/bg/20260304_231348_pandyandjojess.png
+
+# MOD+L lock 
+#bindsym $mod+l exec i3lock -t -i /jaf/conf/bg/20260304_231348_pandyandjojess.png
+bindsym $mod+l exec i3lock -t -i /jaf/conf/bg/vertigoaway_-_das_epos_hohlraum__1200Ycrop_awawa.png
+
+# transfer-sleep-lock
+#exec_always --no-startup-id xss-lock --transfer-sleep-lock -- "i3lock -i /jaf/conf/bg/vertigoaway_-_das_epos_hohlraum__1200Ycrop_awawa.png" --nofork
+exec_always --no-startup-id xss-lock --transfer-sleep-lock -- "i3lock -i /jaf/conf/bg/20260304_231348_pandyandjojess.png" --nofork
+
 
 
 # change focus

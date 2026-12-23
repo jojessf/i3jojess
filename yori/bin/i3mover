@@ -95,7 +95,7 @@ sub i3monz {
    }
    close IF;
    foreach my $i ('l', 'r', 'c') { $opt->{dev} //= $opt->{"mondo$i"} if $opt->{$i} }
-   $opt->{dev} //= $opt->{mondol};
+   $opt->{dev} //= $opt->{mondoc};
 }
 
 sub darguser { # lazier - `r` ~ `-r=1` ~ `-r`;  `w5` ~ `-w=5`

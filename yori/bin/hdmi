@@ -50,7 +50,9 @@ $opt->{res}   = "1280x720" if $opt->{z} or $opt->{pos} =~ /^(z|crt)/;
 
 $opt->{dev} //= $opt->{mondoz} if $opt->{z};
 $opt->{dev} //= $opt->{mondol} if $opt->{l};
+$opt->{dev} //= $opt->{mondoll} if $opt->{ll};
 $opt->{dev} //= $opt->{mondor} if $opt->{r};
+$opt->{dev} //= $opt->{mondorr} if $opt->{rr};
 $opt->{dev} //= $opt->{mondoc} if $opt->{c};
 $opt->{dev} //= $opt->{mondod}; # fall back to default
 
